@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Certyfikat Nejli dla Taty 🐾</title>
+
+  <style>
+    :root{
+      --bg1:#efe6ff;
+      --bg2:#cdb4f6;
+      --paper:#ffffffee;
+      --ink:#241a39;
+      --accent:#7c3aed;
+      --accent2:#ff3b7a;
+      --shadow: 0 18px 60px rgba(0,0,0,.15);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      padding:16px;
+      color:var(--ink);
+    }
+
+    .wrap{
+      width:min(860px, 96vw);
+      display:grid;
+      gap:14px;
+    }
+
+    .toolbar{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .btn{
+      border:0;
+      border-radius:999px;
+      padding:12px 16px;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow:0 10px 22px rgba(0,0,0,.12);
+      transition: transform .12s ease;
+      user-select:none;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .btn:active{ transform: scale(.98); }
+    .btn.print{
+      background: linear-gradient(90deg, var(--accent), #a855f7);
+      color:white;
+    }
+    .btn.random{
+      background:#ffffffcc;
+      color:var(--ink);
+    }
+
+    .certificate{
+      position:relative;
+      background: var(--paper);
+      border-radius:22px;
+      box-shadow: var(--shadow);
+      padding:26px 22px;
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Decorative corners */
+    .corner{
+      position:absolute;
+      width:160px;
+      height:160px;
+      opacity:.25;
+      background: radial-gradient(circle at 30% 30%, #fff, transparent 60%),
+                  radial-gradient(circle at 70% 70%, #fff, transparent 60%),
+                  linear-gradient(135deg, #a855f7, #7c3aed);
+      filter: blur(0.2px);
+    }
+    .c1{ top:-60px; left:-60px; border-radius:40px 120px 120px 120px; }
+    .c2{ bottom:-60px; right:-60px; border-radius:120px 40px 120px 120px; }
+
+    h1{
+      margin:0;
+      font-size: clamp(22px, 3.2vw, 34px);
+      line-height:1.15;
+      text-align:center;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      text-align:center;
+      margin:10px auto 18px;
+      max-width: 64ch;
+      font-size: 15px;
+      opacity:.9;
+    }
+
+    .titleGradient{
+      background: linear-gradient(90deg, #7c3aed, #a855f7, #ff3b7a);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-weight: 950;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      align-items:start;
+    }
+    @media (max-width: 760px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background:#fff;
+      border-radius:18px;
+      padding:16px 14px;
+      box-shadow:0 10px 26px rgba(0,0,0,.08);
+      border:1px solid rgba(124,58,237,.12);
+    }
+
+    .badgeRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin: 10px 0 0;
+    }
+    .badge{
+      font-weight:900;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(124,58,237,.10);
+      border: 1px solid rgba(124,58,237,.22);
+      font-size:13px;
+    }
+
+    .scoreTitle{
+      font-weight:900;
+      font-size: 14px;
+      margin:0 0 10px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .meter{
+      display:grid;
+      gap:10px;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:10px;
+      align-items:center;
+      font-size:14px;
+    }
+    .bar{
+      height:12px;
+      border-radius:999px;
+      background: rgba(36,26,57,.08);
+      overflow:hidden;
+      border:1px solid rgba(36,26,57,.10);
+    }
+    .fill{
+      height:100%;
+      width:100%;
+      border-radius:999px;
+      background: linear-gradient(90deg, #7c3aed, #a855f7, #ff3b7a);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+    }
+    .lvl{
+      font-weight: 950;
+      color: var(--accent);
+      white-space:nowrap;
+    }
+
+    .quote{
+      font-size: 16px;
+      line-height:1.45;
+      margin:0;
+    }
+    .quote strong{
+      color: var(--accent2);
+    }
+
+    /* Stamp */
+    .stamp{
+      position:absolute;
+      right: 18px;
+      top: 18px;
+      width: 126px;
+      height: 126px;
+      border-radius: 999px;
+      border: 4px dashed rgba(255,59,122,.55);
+      display:grid;
+      place-items:center;
+      transform: rotate(10deg);
+      background: rgba(255,255,255,.55);
+      box-shadow:0 10px 26px rgba(0,0,0,.08);
+    }
+    .stamp span{
+      text-align:center;
+      font-weight: 950;
+      font-size: 14px;
+      line-height:1.05;
+      color: rgba(255,59,122,.85);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+    .paw{
+      font-size: 26px;
+      margin-top:6px;
+    }
+
+    .footer{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top: 14px;
+      opacity:.9;
+      font-size: 13px;
+    }
+    .sig{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .line{
+      width: 170px;
+      height: 1px;
+      background: rgba(36,26,57,.18);
+      margin-top: 6px;
+    }
+
+    .smallNote{
+      margin-top:10px;
+      font-size:12px;
+      opacity:.75;
+      text-align:center;
+    }
+
+    /* Print styling */
+    @media print{
+      body{ background:white; padding:0; }
+      .toolbar, .smallNote{ display:none !important; }
+      .wrap{ width: 100%; }
+      .certificate{
+        box-shadow:none;
+        border-radius:0;
+        padding: 18mm 16mm;
+      }
+      .corner{ display:none; }
+      .stamp{ right: 10mm; top: 10mm; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="toolbar">
+      <button class="btn print" onclick="window.print()">🖨️ Drukuj certyfikat</button>
+      <button class="btn random" id="btnNejla">🐾 Losuj komentarz Nejli</button>
+    </div>
+
+    <main class="certificate" id="cert">
+      <div class="corner c1"></div>
+      <div class="corner c2"></div>
+
+      <div class="stamp" aria-hidden="true">
+        <span>Nejla<br>Approved</span>
+        <div class="paw">🐾</div>
+      </div>
+
+      <h1 class="titleGradient">OFICJALNE ZEZWOLENIE NEJLI:</h1>
+      <h1 style="margin-top:6px;">Tata jest spoko (i koniec dyskusji)</h1>
+
+      <p class="subtitle" id="nejlaText">
+        Werdykt Nejli: <strong>tata jest najlepszym panem na świecie</strong> — i nie ma nikogo lepszego,
+        nawet mama, która daje jeść. (Sorry mamo, takie są fakty 🐶)
+      </p>
+
+      <div class="badgeRow">
+        <span class="badge">Szef ogarniania <strong>WSZYSTKIEGO</strong></span>
+        <span class="badge">Mistrz <strong>dobrej kawy</strong> ☕</span>
+      </div>
+
+      <section class="grid" style="margin-top:16px;">
+        <div class="card">
+          <p class="quote">
+            Niniejszym przyznaje się Tacie status:
+            <strong>„Ulubiony człowiek Nejli”</strong> (prawie zawsze).
+            Za wybitne osiągnięcia w dziedzinie spokoju, ciepła, ogarniania świata i
+            niekończących się umiejętności typu „zaraz to zrobię” (i potem faktycznie zrobienie).
+          </p>
+        </div>
+
+        <div class="card">
+          <p class="scoreTitle">⭐ Ocena Nejli (oficjalna)</p>
+
+          <div class="meter">
+            <div class="row">
+              <div>Drapanko</div>
+              <div class="lvl">Level 10</div>
+              <div class="bar" style="grid-column:1 / -1;"><div class="fill"></div></div>
+            </div>
+
+            <div class="row">
+              <div>Dawanie jedzonka</div>
+              <div class="lvl">Level 10</div>
+              <div class="bar" style="grid-column:1 / -1;"><div class="fill"></div></div>
+            </div>
+
+            <div class="row">
+              <div>Wkurzanie (dla sportu)</div>
+              <div class="lvl">Level 10</div>
+              <div class="bar" style="grid-column:1 / -1;"><div class="fill"></div></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px; font-size:13px; opacity:.85;">
+            Komentarz: „Wkurza perfekcyjnie, ale potem <strong>idealnie</strong> godzi.” 🐾
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">
+        <div>
+          <div><strong>Data:</strong> <span id="today"></span></div>
+          <div class="line"></div>
+          <div style="font-size:12px; opacity:.8;">(żeby było oficjalnie)</div>
+        </div>
+
+        <div class="sig">
+          <div>
+            <strong>Podpis:</strong> Nejla<br />
+            <span style="font-size:12px; opacity:.8;">audytorka, kontrolerka i piesek</span>
+          </div>
+          <div style="font-size:34px;">🐾</div>
+        </div>
+      </div>
+
+      <div class="smallNote">
+        Tip: Kliknij „Losuj komentarz Nejli”, jeśli tata potrzebuje dodatkowego potwierdzenia swojej wielkości 😄
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Date (PL)
+    const d = new Date();
+    const fmt = new Intl.DateTimeFormat("pl-PL", { year:"numeric", month:"long", day:"numeric" });
+    document.getElementById("today").textContent = fmt.format(d);
+
+    // Random Nejla comments
+    const lines = [
+      "Werdykt Nejli: tata jest najlepszym panem na świecie — i nie ma nikogo lepszego, nawet mama, która daje jeść. (Sorry mamo 🐶)",
+      "Nejla mówi: Tata ma rękę do drapanka jak nikt. To jest talent narodowy.",
+      "Nejla informuje: kawa taty pachnie jak bezpieczeństwo. ☕",
+      "Nejla potwierdza: Tata ogarnia WSZYSTKO. A jak nie ogarnia, to udaje, że to plan.",
+      "Nejla: Tata wkurza level 10, ale za to przeprasza spojrzeniem level 100.",
+      "Nejla: Tata to jest dom. I kocyk. I spokój. I smaczek w kieszeni (czasem).",
+      "Nejla: Mama daje jeść, ale Tata daje vibe. I to się liczy."
+    ];
+
+    const el = document.getElementById("nejlaText");
+    document.getElementById("btnNejla").addEventListener("click", () => {
+      const pick = lines[Math.floor(Math.random() * lines.length)];
+      el.innerHTML = pick.replaceAll("tata", "<strong>tata</strong>");
+    });
+  </script>
+</body>
+</html>
+<div style="
+  margin-top: 24px;
+  text-align: center;
+">
+  <img
+    src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWt6c3Y4czJzeGNpZmVhMXhvdmhxcnQ4bmJqZnR1MWpsYmRvenBqOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/rY93u9tQbybks/giphy.gif"
+    alt="Nejla approves"
+    style="
+      max-width: 260px;
+      width: 90%;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.15);
+    "
+  />
+  <div style="
+    margin-top: 8px;
+    font-size: 13px;
+    opacity: .75;
+  ">
+    Nejla: „Tak. To jest dokładnie to.” 🐾
+  </div>
+</div>
